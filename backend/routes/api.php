@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\TrainApiController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -14,3 +15,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
         'is_active' => $user->is_active,
     ]);
 });
+
+Route::get('/sessions', [TrainApiController::class]);
+Route::get('/exercises', [ExerciseApiController::class]);
+Route::get('/athletes', [AthleteController::class]);
