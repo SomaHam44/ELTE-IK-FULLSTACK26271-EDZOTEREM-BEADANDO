@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('athletes', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
-            $table->foreignId('user_id')->nullable()->index();
+            $table->foreignId('user_id')->unique()->constrained('users')->cascadeOnDelete();
             $table->date('birth_date');
-            $table->boolean('is_active')->default(true);;
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
         });
     }
 

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Athlete;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -40,6 +41,16 @@ class DemoUserSeeder extends Seeder
                 'role' => $user['role'],
                 'is_active' => true,
             ])->save();
+
+            if ($user['role'] === 'athlete') {
+                Athlete::firstOrCreate(
+                    ['user_id' => $record->id],
+                    [
+                        'birth_date' => '2004-05-15',
+                        'is_active' => true,
+                    ]
+                );
+            }
         }
     }
 }

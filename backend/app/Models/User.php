@@ -43,4 +43,24 @@ class User extends Authenticatable
             'is_active' => 'boolean',
         ];
     }
+
+    public function athlete()
+{
+    return $this->hasOne(Athlete::class);
+}
+
+public function coachedGroups()
+{
+    return $this->hasMany(GroupCoach::class, 'coach_id');
+}
+
+public function createdSessions()
+{
+    return $this->hasMany(TrainingSession::class, 'created_by');
+}
+
+public function evaluations()
+{
+    return $this->hasMany(Evaluation::class, 'coach_id');
+}
 }

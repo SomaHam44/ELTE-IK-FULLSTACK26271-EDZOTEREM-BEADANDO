@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable([ 'name','description','is_active'])]
 class Exercise extends Model
 {
     protected $fillable = [
@@ -16,9 +15,19 @@ class Exercise extends Model
     protected function casts(): array
     {
         return [
-            'name' => 'string',
-            'description' => 'string',
             'is_active' => 'boolean',
         ];
+    }
+
+    public function sessionExercises()
+    {
+        return $this->hasMany(SessionExercise::class);
+    }
+
+    public function sessions()
+    {
+        return $this->belongsToMany(TrainingSession::class, 'session_exercises', 'exercise_id', 'session_id')
+            ->withPivot(['id', 'position', 'sets', 'reps', 'duration_seconds', 'coach_note'])
+            ->withTimestamps();
     }
 }
